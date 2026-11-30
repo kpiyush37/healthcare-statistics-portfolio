@@ -1,0 +1,1 @@
+Log-rank test across 4 risk groups (VAL): chi-square = 98.92, df = 3, p < 0.0001

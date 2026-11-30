@@ -1,0 +1,3 @@
+"Comparison","DEV_LR_chisq","DEV_df","DEV_p","VAL_C_without","VAL_C_with","VAL_deltaC","deltaC_lo","deltaC_hi"
+"M0 (adds ER) vs M1 (no receptors)",7.03,1,0.008,0.657,0.658,0.0014,-0.0018,0.0046
+"M2 (adds PgR) vs M0",8.47,1,0.00362,0.658,0.674,0.0164,0.0109,0.0219

@@ -106,6 +106,40 @@ A portfolio of applied statistical analyses in healthcare using real-world and c
 
 ---
 
+### 4. End-to-End Prognostic Model Validation: Recurrence-Free Survival in Node-Positive Breast Cancer
+
+**Objective:** Run a complete study workflow on public data: rebuild a published Cox prognostic model for recurrence-free survival in a hospital tumour bank cohort, validate it externally in a clinical trial cohort, and test whether the progesterone receptor adds prediction beyond the oestrogen receptor.
+
+**Dataset:** Rotterdam tumour bank (development, n = 1,546 node-positive patients, 965 events) and German Breast Cancer Study Group trial (validation, n = 686, 299 events); `rotterdam` and `gbsg` in the R `survival` package — Royston & Altman (2013)
+
+**Workflow and documents:** data source feasibility assessment, study protocol, statistical analysis plan (committed before any outcome model was run), analysis data specification, ADaM-style datasets (ADSL, ADTTE), analysis in R, independent quality control in Python, study report, TRIPOD checklist mapping, traceability matrix and deviation log
+
+**Methods**
+- Cox proportional hazards model with fractional polynomial age, tumour size, nodal count, ER and hormonal therapy
+- Reproduction of the published coefficients and bootstrap optimism correction
+- External validation: calibration slope, Harrell's C, Royston–Sauerbrei D and R²_D, risk-group Kaplan–Meier curves, observed versus predicted 5-year survival
+- Biomarker increment (ER, PgR): likelihood-ratio tests and paired-bootstrap change in C
+- Pre-specified sensitivity analyses (follow-up cut, endpoint definition, functional form); proportional hazards diagnostics
+- Independent re-computation of key results in Python (programme QC)
+
+**Key Findings**
+- All 8 development coefficients matched the published values to two decimals
+- Calibration slope 0.97 (95% CI 0.76–1.19); observed 5-year recurrence-free survival 49.2% versus 47.1% predicted
+- Harrell's C 0.658 (95% CI 0.627–0.689); D 0.84; R²_D 0.145
+- Four risk groups separated clearly: observed 5-year RFS 67.9%, 58.6%, 37.9% and 9.8%; HR 6.2 (95% CI 3.9–10.0) highest vs. lowest
+- **PgR** raised validation C by 0.016 (bootstrap 95% CI 0.011–0.022); **ER** added 0.001 (−0.002 to 0.005)
+- Hormonal therapy HR 0.71 (95% CI 0.60–0.83) in the tumour bank and 0.67 (95% CI 0.52–0.86) in the trial data
+- Proportional hazards did not hold for nodal count and ER in the development data (reported as a limitation)
+- R and Python results agreed within 0.0005 for all 10 quality-control quantities
+
+**Tools:** R, `survival`, `ggplot2`; Python (`statsmodels`, `lifelines`) for QC. Run everything with `Rscript run_all.R`.
+
+📁 [`04-breast-cancer-prognostic-model-validation/`](./04-breast-cancer-prognostic-model-validation/)
+
+*Self-directed methodological study on public data; the documents follow sponsor-document structure for practice and are not a regulatory submission.*
+
+---
+
 ## Tools and Methods Summary
 
 | Method | Project |
@@ -116,17 +150,23 @@ A portfolio of applied statistical analyses in healthcare using real-world and c
 | AUC / ROC curve | Project 1 |
 | Hosmer–Lemeshow calibration test | Project 1 |
 | VIF multicollinearity diagnostics | Project 1 |
-| Kaplan–Meier survival estimation | Project 2 |
+| Kaplan–Meier survival estimation | Projects 2 and 4 |
 | Log-rank test | Project 2 |
-| Cox proportional hazards regression | Project 2 |
-| Proportional hazards diagnostics (`cox.zph`) | Project 2 |
+| Cox proportional hazards regression | Projects 2 and 4 |
+| Proportional hazards diagnostics (`cox.zph`) | Projects 2 and 4 |
 | Stratified Cox model | Project 2 |
-| Concordance statistic (C-index) | Project 2 |
+| Concordance statistic (C-index) | Projects 2 and 4 |
+| Fractional polynomial Cox model; reproduction of a published model | Project 4 |
+| External validation: calibration slope, D / R²_D, risk groups | Project 4 |
+| Bootstrap optimism correction and bootstrap confidence intervals | Project 4 |
+| Biomarker incremental value (likelihood-ratio test, change in C) | Project 4 |
+| Data source feasibility assessment, protocol, SAP, ADaM-style datasets, study report | Project 4 |
+| Independent programme QC (R vs. Python), TRIPOD mapping, traceability | Project 4 |
 | Prior sensitivity analysis | Project 3 |
 | Posterior predictive check | Project 3 |
 | MCMC diagnostics (trace plots, acceptance rate) | Project 3 |
-| Sensitivity analysis (multiple model specifications) | Projects 1, 2, and 3 |
+| Sensitivity analysis (multiple model specifications) | Projects 1, 2, 3, and 4 |
 
-**Languages:** R
+**Languages:** R, Python (quality control)
 
 **Key packages:** `survival`, `survey`, `nhanesA`, `MASS`, `tidyverse`, `gtsummary`, `broom`, `pROC`, `car`, `ResourceSelection`, `cowplot`, `ggplot2`

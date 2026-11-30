@@ -1,0 +1,11 @@
+Quantity,R_result,Python_result,Abs_difference,Within_0.005
+DEV coefficient: Age FP1 ((age/100)^3),1.074,1.074,0.0,Yes
+DEV coefficient: Age FP2 ((age/100)^3 x log(age/100)),9.133,9.133,0.0001,Yes
+DEV coefficient: Postmenopausal,0.463,0.463,0.0003,Yes
+DEV coefficient: Size 20-50 vs <=20,0.234,0.234,0.0004,Yes
+DEV coefficient: Size >50 vs <=20,0.541,0.541,0.0004,Yes
+DEV coefficient: 1/sqrt(nodes),-1.737,-1.737,0.0002,Yes
+DEV coefficient: ER/1000,-0.338,-0.338,0.0004,Yes
+DEV coefficient: Hormonal therapy,-0.346,-0.346,0.0004,Yes
+VAL calibration slope,0.972,0.972,0.0003,Yes
+VAL Harrell's C,0.658,0.658,0.0001,Yes

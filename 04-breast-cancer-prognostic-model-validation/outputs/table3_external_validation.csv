@@ -1,0 +1,5 @@
+"Measure","Estimate","CI_lower","CI_upper","CI_method"
+"Calibration slope (target 1)",0.972,0.755,1.189,"Wald"
+"Harrell's C",0.658,0.627,0.689,"Wald"
+"D (Royston-Sauerbrei)",0.842,0.654,1.062,"Bootstrap (B=1000)"
+"R2_D",0.145,0.093,0.212,"Bootstrap (B=1000)"

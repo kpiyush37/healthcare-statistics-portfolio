@@ -1,0 +1,118 @@
+# TRIPOD Mapping, Traceability and Quality Control
+
+| | |
+|---|---|
+| **Document ID** | PV-BC-01-QC |
+| **Version / date** | 1.0 / 30 November 2026 |
+| **Author** | Piyush Kumar (self-directed study) |
+| **Status** | Final. Self-directed study on public data; not a regulatory submission |
+
+## 1. Document inventory
+
+| ID | Document | File | Finalised |
+|---|---|---|---|
+| PV-BC-01-FEAS | Data source feasibility assessment | `01_Data_Source_Feasibility_Assessment_v1.0.md` | 30 Nov 2026, before the protocol |
+| PV-BC-01-PROT | Study protocol | `02_Study_Protocol_v1.0.md` | 30 Nov 2026, before the analysis |
+| PV-BC-01-SAP | Statistical analysis plan | `03_Statistical_Analysis_Plan_v1.0.md` | 30 Nov 2026, committed before outcome models were run |
+| PV-BC-01-ADSPEC | Analysis data specification | `04_Analysis_Data_Specification_v1.0.md` | 30 Nov 2026, before datasets were created |
+| PV-BC-01-REPORT | Study report | `05_Study_Report_v1.0.md` | 30 Nov 2026, after analysis and QC |
+| PV-BC-01-QC | This document | `06_TRIPOD_Traceability_and_QC.md` | 30 Nov 2026 |
+
+The order of work is visible in the git history: the first commit holds the feasibility assessment, protocol, SAP and data specification with the raw data; the analysis code and results come in later commits.
+
+## 2. Traceability: objective to output
+
+| Objective | SAP section | Script | Output |
+|---|---|---|---|
+| O1 Reproduce published model | 6.2 | `02_analysis.R` | `table2_model_coefficients_vs_published.csv`, `internal_validation_dev.csv` |
+| O2 External validation | 6.3 | `02_analysis.R` | `table3_external_validation.csv`, `table4_risk_groups_5y_calibration.csv`, `table4b_risk_group_hazard_ratios.csv`, `logrank_risk_groups.txt`, `ph_test_*.csv`, `validation_predictions.csv`, Figures 2, 3, 5 |
+| O3 PgR increment | 6.4 | `02_analysis.R` | `table5_model_comparison_biomarkers.csv`, `m2_coefficients_dev.csv` |
+| O4 Hormonal therapy | 6.5 | `02_analysis.R` | `table6_hormonal_therapy.csv`, `table8_forest_hazard_ratios.csv`, Figure 4 |
+| Description | 6.1 | `02_analysis.R` | `table1_baseline.csv`, Figure 1 |
+| Sensitivity S1 to S4 | 8 | `02_analysis.R` | `table7_sensitivity.csv` |
+| Feasibility | FEAS | `00_feasibility_data_checks.R` | `feasibility_*.csv` |
+| Analysis datasets | ADSPEC | `01_derive_adam.R` | `data/adam/adsl.csv`, `data/adam/adtte.csv` |
+
+## 3. TRIPOD checklist (2015) mapping
+
+| Item | Topic | Where | Status |
+|---|---|---|---|
+| 1 | Title identifies prediction model study, development and validation | Report title | Reported |
+| 2 | Abstract | Report section 1 (summary) | Reported |
+| 3a | Background and rationale | Protocol 2 | Reported |
+| 3b | Objectives | Protocol 3, SAP 1 | Reported |
+| 4a | Study design and source of data | Protocol 4 and 5, FEAS 3 | Reported |
+| 4b | Key dates | Protocol 5 (access date); treatment era in report limitations | Partly: surgery dates are not in the public files |
+| 5a | Setting | FEAS 3 | Partly: limited detail in the public files |
+| 5b | Eligibility | Protocol 4 | Reported |
+| 5c | Treatments | Report 4.1 (hormonal therapy), 4.5 | Partly: only hormonal therapy and, in Rotterdam, chemotherapy are recorded |
+| 6a | Outcome definition | SAP 3, ADSPEC 4 | Reported |
+| 6b | Blinding of outcome assessment | Not applicable | Retrospective public data |
+| 7a | Predictor definition | SAP 4, Protocol 6 | Reported |
+| 7b | Blinding of predictor assessment | Not applicable | Retrospective public data |
+| 8 | Sample size | Protocol 7 | Reported (fixed by data availability) |
+| 9 | Missing data | SAP 7, FEAS 4 | Reported (none) |
+| 10a | Predictor handling in development | SAP 4 | Reported |
+| 10b | Model type and internal validation | SAP 5 and 6.2 | Reported |
+| 10c | Validation: how predictions were calculated | SAP 6.3 | Reported |
+| 10d | Performance measures | SAP 6.3 | Reported |
+| 10e | Model updating | Not done | Not applicable |
+| 11 | Risk groups | SAP 6.3 | Reported |
+| 12 | Differences between development and validation | FEAS 4 and 5, Report 4.1 | Reported |
+| 13a | Participant flow | Figure 1 | Reported |
+| 13b | Participant characteristics | Table 1 | Reported |
+| 13c | Comparison of development and validation data | Table 1, Figure 5 | Reported |
+| 14a | Number of events | Report 4.1 | Reported |
+| 14b | Unadjusted associations | Not reported | Not done |
+| 15a | Full model presented | Report 4.2 (coefficients); baseline survival is held in code, not tabulated | Partly |
+| 15b | How to use the model | Not provided | Not done: no calculator or baseline hazard table |
+| 16 | Performance measures with CIs | Report 4.3 | Reported |
+| 17 | Model updating results | Not applicable | Not applicable |
+| 18 | Limitations | Report 6 | Reported |
+| 19a | Interpretation of validation | Report 5 | Reported |
+| 19b | Overall interpretation | Report 5 and 7 | Reported |
+| 20 | Implications | Report 7 | Reported (method demonstration only) |
+| 21 | Where to find supplementary information | `README.md`, `outputs/` | Reported |
+| 22 | Funding | None | Self-directed; no funding |
+
+## 4. Programme quality control
+
+**Method.** Key results were re-computed with independent code in Python (`scripts/03_qc_python.py`, `statsmodels` Cox model with Breslow ties and `lifelines` concordance) and compared with the R results, tolerance 0.005 (SAP 12).
+
+| Quantity | R | Python | Absolute difference |
+|---|---|---|---|
+| Age FP1 | 1.074 | 1.074 | 0.0000 |
+| Age FP2 | 9.133 | 9.133 | 0.0001 |
+| Postmenopausal | 0.463 | 0.463 | 0.0003 |
+| Size 20 to 50 | 0.234 | 0.234 | 0.0004 |
+| Size > 50 | 0.541 | 0.541 | 0.0004 |
+| 1/√nodes | −1.737 | −1.737 | 0.0002 |
+| ER/1,000 | −0.338 | −0.338 | 0.0004 |
+| Hormonal therapy | −0.346 | −0.346 | 0.0004 |
+| Validation calibration slope | 0.972 | 0.972 | 0.0003 |
+| Validation Harrell's C | 0.658 | 0.658 | 0.0001 |
+
+Result: **all ten quantities within tolerance** (`outputs/qc_python_comparison.csv`). The R values in the comparison are rounded to three decimals, which accounts for the differences shown.
+
+**Not independently re-computed:** D and R²_D, the bootstrap intervals, the calibration at 5 years and the sensitivity analyses. These were checked by inspection and by consistency with the primary results (for example, sensitivity analyses S1 to S3 give a slope and C close to the primary ones).
+
+**Built-in checks.** `01_derive_adam.R` stops if counts differ from the specification (1,546 and 686 patients; 965 and 299 events; no duplicate IDs; positive times; valid flags). `02_analysis.R` stops if the same counts differ.
+
+**Reference check.** All eight development coefficients match the published values to two decimals (Report 4.2).
+
+## 5. Deviation log
+
+| # | Date | Description | Impact |
+|---|---|---|---|
+| 1 | 30 Nov 2026 | After viewing the draft figures, the axis range and subtitle of Figure 3 were changed so the highest-risk group is visible, the title of Figure 4 was shortened, and the log-rank p-value was printed as "< 0.0001" instead of "0" | Presentation only; no estimate changed |
+| 2 | 30 Nov 2026 | Extra outputs not listed in the SAP: `internal_validation_dev.csv`, `m2_coefficients_dev.csv`, `table8_forest_hazard_ratios.csv`, `validation_predictions.csv`, `ph_test_*.csv` | Added for transparency; no effect on pre-specified analyses |
+| 3 | 30 Nov 2026 | The PH assumption failed for nodes and ER (development). The SAP named no remedy, so none was applied; this is reported as a limitation | None on results; limitation stated |
+
+No analysis method, endpoint, model or threshold was changed after results were seen.
+
+## 6. Reproducibility
+
+- Raw data: `data/raw/` (unchanged copies of the public files).
+- One command runs everything: `Rscript run_all.R` from the project folder (R 4.3.3, `survival` 3.5-8, `ggplot2`).
+- Seed: 20261130. Session information: `outputs/session_info.txt`.
+- Optional QC: `python3 scripts/03_qc_python.py` (needs `pandas`, `statsmodels`, `lifelines`).
