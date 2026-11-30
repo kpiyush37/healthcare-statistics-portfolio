@@ -9,7 +9,7 @@
 | **Review** | None. Self-directed portfolio study; no independent reviewer |
 | **Status** | Final. Decision: **GO with conditions** (section 6) |
 
-> **Status of this study.** This is a self-directed methodological study on public data. It follows the structure of sponsor documents for practice and demonstration. It is not a regulatory submission and has no connection to any employer or sponsor.
+> **Status of this study.** This is an independent methodological study on public data. It follows the structure of sponsor documents. It is not a regulatory submission and has no connection to any employer or sponsor.
 
 ## 1. Purpose
 

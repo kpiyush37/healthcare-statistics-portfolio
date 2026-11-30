@@ -9,7 +9,7 @@
 | **Based on** | Protocol PV-BC-01-PROT v1.0, SAP PV-BC-01-SAP v1.0, data specification PV-BC-01-ADSPEC v1.0 |
 | **Reporting guideline** | TRIPOD (2015); item mapping in `06_TRIPOD_Traceability_and_QC.md` |
 
-> **Status of this study.** Self-directed methodological study on public data, reported in the structure of a clinical study report for practice and demonstration. Not a regulatory submission; no connection to any employer or sponsor. The patients were treated between the late 1970s and early 1990s, so no clinical recommendation follows from it.
+> **Status of this study.** Independent methodological study on public data, reported in the structure of a clinical study report. Not a regulatory submission; no connection to any employer or sponsor. The patients were treated between the late 1970s and early 1990s, so no clinical recommendation follows from it.
 
 ## 1. Summary
 

@@ -136,7 +136,7 @@ A portfolio of applied statistical analyses in healthcare using real-world and c
 
 📁 [`04-breast-cancer-prognostic-model-validation/`](./04-breast-cancer-prognostic-model-validation/)
 
-*Self-directed methodological study on public data; the documents follow sponsor-document structure for practice and are not a regulatory submission.*
+*Independent methodological study on public data; the documents follow sponsor-document structure and are not a regulatory submission.*
 
 ---
 

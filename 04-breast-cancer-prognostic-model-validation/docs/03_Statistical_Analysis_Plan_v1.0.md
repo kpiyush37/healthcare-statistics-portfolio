@@ -9,7 +9,7 @@
 | **Review** | None (self-directed; no independent reviewer) |
 | **Status** | **Final. Committed to version control before any outcome model was run.** Later changes are listed in section 14 |
 
-> **Status of this study.** Self-directed methodological study on public data, written in the structure of a sponsor SAP for practice and demonstration. Not a regulatory submission; no connection to any employer or sponsor.
+> **Status of this study.** Independent methodological study on public data, written in the structure of a sponsor SAP. Not a regulatory submission; no connection to any employer or sponsor.
 
 ## 1. Objectives
 

@@ -5,7 +5,7 @@
 | **Document ID** | PV-BC-01-QC |
 | **Version / date** | 1.0 / 30 November 2026 |
 | **Author** | Piyush Kumar (self-directed study) |
-| **Status** | Final. Self-directed study on public data; not a regulatory submission |
+| **Status** | Final. Independent study on public data; not a regulatory submission |
 
 ## 1. Document inventory
 

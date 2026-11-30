@@ -11,7 +11,7 @@
 | **Review** | None (self-directed; no independent reviewer) |
 | **Companion documents** | PV-BC-01-FEAS v1.0, PV-BC-01-SAP v1.0, PV-BC-01-ADSPEC v1.0 |
 
-> **Status of this study.** Self-directed methodological study on public data, written in the structure of a sponsor protocol for practice and demonstration. It is not a regulatory submission and has no connection to any employer or sponsor. No ethics review was required because the data are public and de-identified; none was sought.
+> **Status of this study.** Independent methodological study on public data, written in the structure of a sponsor protocol. It is not a regulatory submission and has no connection to any employer or sponsor. No ethics review was required because the data are public and de-identified; none was sought.
 
 ## 1. Synopsis
 

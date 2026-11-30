@@ -2,7 +2,7 @@
 
 A full study workflow on public data: data source feasibility, protocol, pre-specified statistical analysis plan, ADaM-style analysis datasets, analysis in R, independent quality control, and a study report. A Cox model for recurrence-free survival is rebuilt in the Rotterdam tumour bank data and validated in the German Breast Cancer Study Group (GBSG) trial data, with a biomarker extension (progesterone receptor).
 
-> **Status.** Self-directed methodological study on public data. The documents follow the structure of sponsor documents for practice and demonstration. It is not a regulatory submission, and the patients were treated between the late 1970s and early 1990s, so it carries no clinical recommendation.
+> **Status.** Independent methodological study on public data. The documents follow the structure of sponsor documents. It is not a regulatory submission, and the patients were treated between the late 1970s and early 1990s, so it carries no clinical recommendation.
 
 ## Study question
 
