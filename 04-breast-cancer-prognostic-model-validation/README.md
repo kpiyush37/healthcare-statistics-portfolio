@@ -27,6 +27,7 @@ Reference: Royston and Altman, *BMC Med Res Methodol* 2013;13:33. The raw files 
 - Biomarker increment: likelihood-ratio tests and paired-bootstrap change in C for ER and PgR
 - Four pre-specified sensitivity analyses; proportional hazards checks
 - Independent re-computation of key results in Python (programme QC)
+- Second derivation of ADTTE with the pharmaverse package `admiral` (identical to the base-R dataset for all 3,668 subjects) and clinical-style tables with `rtables` and `tern`
 
 ## Key findings
 
@@ -50,6 +51,15 @@ Reference: Royston and Altman, *BMC Med Res Methodol* 2013;13:33. The raw files 
 | Study report | [`05_Study_Report_v1.0.md`](docs/05_Study_Report_v1.0.md) |
 | TRIPOD mapping, traceability, QC and deviation log | [`06_TRIPOD_Traceability_and_QC.md`](docs/06_TRIPOD_Traceability_and_QC.md) |
 
+## Standard-format outputs (pharmaverse)
+
+| Output | File |
+|---|---|
+| ADTTE built with `admiral` (`derive_param_tte`) | `data/adam/ADTTE_admiral.csv` |
+| Baseline table (`rtables`/`tern`) | `outputs/TLG_Table_1_Baseline_rtables.html` and `.txt` |
+| Risk-group survival table (`tern`) | `outputs/TLG_Table_4_Risk_Groups_tern.html` and `.txt` |
+| Kaplan-Meier figure with risk table (`tern::g_km`) | `figures/TLG_Figure_2_KM_Risk_Groups_tern.png` |
+
 ## Run it on your own computer
 
 You need R (version 4.1 or later). No data download is needed; the public source data are in `data/raw/`.
@@ -63,7 +73,7 @@ You need R (version 4.1 or later). No data download is needed; the public source
 
 3. Tables appear in `outputs/` and figures in `figures/`. The run takes about 1 to 2 minutes.
 
-`run_all.R` installs `survival` and `ggplot2` if they are missing, then runs the three R scripts in order. To run the steps one by one, set the working directory to the project folder and run the scripts in `scripts/` in numeric order.
+`run_all.R` installs `survival` and `ggplot2` if they are missing, then runs the first three R scripts in order. If you have R 4.4 or later with `admiral`, `rtables`, `tern`, `dplyr` and `htmltools` installed (`install.packages(c("admiral", "rtables", "tern", "dplyr", "htmltools"))`), it also runs scripts 05 and 06; otherwise it skips them. To run the steps one by one, set the working directory to the project folder and run the scripts in `scripts/` in numeric order.
 
 Optional independent QC (Python 3 with `pandas`, `statsmodels`, `lifelines`):
 
@@ -83,11 +93,13 @@ python3 scripts/04_QC_Double_Programming.py
 │   ├── 01_Feasibility_Data_Checks.R
 │   ├── 02_Derive_ADaM_Datasets.R
 │   ├── 03_Statistical_Analysis.R
-│   └── 04_QC_Double_Programming.py
+│   ├── 04_QC_Double_Programming.py
+│   ├── 05_ADaM_Admiral_Derivation.R
+│   └── 06_TLG_rtables_tern.R
 ├── outputs/                       # tables (CSV), logs, session information
 └── figures/                       # figures 1 to 5
 ```
 
 ## Tools
 
-R, `survival`, `ggplot2`; Python (`statsmodels`, `lifelines`) for quality control.
+R, `survival`, `ggplot2`, `admiral`, `rtables`, `tern`; Python (`statsmodels`, `lifelines`) for quality control.

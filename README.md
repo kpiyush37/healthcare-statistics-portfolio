@@ -67,7 +67,7 @@ A portfolio of applied statistical analyses in healthcare using real-world and c
 - Proportional hazards assumption violated for Karnofsky score (p < 0.001) and cell type (p = 0.002); stratified model confirmed the treatment finding (HR 1.09, p = 0.701) and resolved the violation (GLOBAL p = 0.153)
 - C-index: Basic 0.514 → Clinical 0.738 → Full 0.736; adding Karnofsky and cell type accounted for nearly all model discrimination
 
-**Tools:** R, `survival`, `tidyverse`, `gtsummary`, `broom`, `cowplot`, `ggplot2`
+**Tools:** R, `survival`, `tidyverse`, `gtsummary`, `broom`, `cowplot`, `ggplot2`, `admiral`, `rtables`, `tern`
 
 📁 [`02-survival-analysis-clinical-outcomes/`](./02-survival-analysis-clinical-outcomes/)
 
@@ -121,6 +121,7 @@ A portfolio of applied statistical analyses in healthcare using real-world and c
 - Biomarker increment (ER, PgR): likelihood-ratio tests and paired-bootstrap change in C
 - Pre-specified sensitivity analyses (follow-up cut, endpoint definition, functional form); proportional hazards diagnostics
 - Independent re-computation of key results in Python (programme QC)
+- ADTTE re-derived with pharmaverse `admiral` (identical for all 3,668 subjects); tables and Kaplan–Meier figure in clinical-reporting layout with `rtables` and `tern`
 
 **Key Findings**
 - All 8 development coefficients matched the published values to two decimals
@@ -132,7 +133,7 @@ A portfolio of applied statistical analyses in healthcare using real-world and c
 - Proportional hazards did not hold for nodal count and ER in the development data (reported as a limitation)
 - R and Python results agreed within 0.0005 for all 10 quality-control quantities
 
-**Tools:** R, `survival`, `ggplot2`; Python (`statsmodels`, `lifelines`) for QC. Run everything with `Rscript run_all.R`.
+**Tools:** R, `survival`, `ggplot2`, pharmaverse (`admiral`, `rtables`, `tern`); Python (`statsmodels`, `lifelines`) for QC. Run everything with `Rscript run_all.R`.
 
 📁 [`04-breast-cancer-prognostic-model-validation/`](./04-breast-cancer-prognostic-model-validation/)
 
@@ -162,6 +163,7 @@ A portfolio of applied statistical analyses in healthcare using real-world and c
 | Biomarker incremental value (likelihood-ratio test, change in C) | Project 4 |
 | Data source feasibility assessment, protocol, SAP, ADaM-style datasets, study report | Project 4 |
 | Independent programme QC (R vs. Python), TRIPOD mapping, traceability | Project 4 |
+| CDISC-style ADaM derivation with `admiral`; tables with `rtables` / `tern` | Project 4 |
 | Prior sensitivity analysis | Project 3 |
 | Posterior predictive check | Project 3 |
 | MCMC diagnostics (trace plots, acceptance rate) | Project 3 |
@@ -169,4 +171,4 @@ A portfolio of applied statistical analyses in healthcare using real-world and c
 
 **Languages:** R, Python (quality control)
 
-**Key packages:** `survival`, `survey`, `nhanesA`, `MASS`, `tidyverse`, `gtsummary`, `broom`, `pROC`, `car`, `ResourceSelection`, `cowplot`, `ggplot2`
+**Key packages:** `survival`, `survey`, `nhanesA`, `MASS`, `tidyverse`, `gtsummary`, `broom`, `pROC`, `car`, `ResourceSelection`, `cowplot`, `ggplot2`, `admiral`, `rtables`, `tern`

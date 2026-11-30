@@ -78,3 +78,12 @@ One row per subject for the parameter RFS.
 | CNSR | 0 or 1 only |
 
 Any failed check stops the script.
+
+## 6. Derivation with {admiral} (added 30 November 2026, after the analysis)
+
+ADTTE (parameter RFS) is derived a second time with `derive_param_tte()` from the pharmaverse package {admiral} (`scripts/05_ADaM_Admiral_Derivation.R`), using event sources (recurrence, death without recurrence, and the combined GBSG event) and censoring sources (last follow-up, administrative censoring at 84 months). The public files hold relative days, not calendar dates, so a fixed index date (1 January 1970) is used only to let the date-based functions run; AVAL equals the source days.
+
+{admiral} takes the earliest event and, with no event, the latest censoring date. The 84-month cut is therefore applied in the event and censoring source filters (events after the cut do not count; those patients are censored at day 2,557).
+
+Result: AVAL, CNSR, EVNTDESC and CNSDTDSC are identical to the base-R ADTTE for all 3,668 subjects (`outputs/QC_Admiral_vs_BaseR_ADTTE.csv`). The analysis datasets used in `03_Statistical_Analysis.R` remain the base-R files; the {admiral} file `data/adam/ADTTE_admiral.csv` is the standard-conforming build and the derivation check. Neither dataset has been run through a CDISC conformance validator.
+

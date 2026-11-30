@@ -27,5 +27,12 @@ steps <- c("scripts/01_Feasibility_Data_Checks.R",   # data source feasibility (
            "scripts/02_Derive_ADaM_Datasets.R",               # ADSL / ADTTE with built-in checks
            "scripts/03_Statistical_Analysis.R")                  # all analyses in the SAP, tables and figures
 for (s in steps) { cat("\n==== Running", s, "====\n"); source(s, echo = FALSE) }
+# ---- 4. Optional pharmaverse layer (needs R >= 4.4 and the packages admiral, rtables, tern, dplyr, htmltools)
+pv <- c("admiral", "rtables", "tern", "dplyr", "htmltools")
+if (getRversion() >= "4.4.0" && all(vapply(pv, requireNamespace, logical(1), quietly = TRUE))) {
+  for (s in c("scripts/05_ADaM_Admiral_Derivation.R", "scripts/06_TLG_rtables_tern.R")) {
+    cat("\n==== Running", s, "====\n"); source(s, echo = FALSE) }
+} else cat("\nSkipped scripts 05 and 06 (pharmaverse layer). To run them: R >= 4.4 and",
+           "install.packages(c('admiral', 'rtables', 'tern', 'dplyr', 'htmltools'))\n")
 cat("\nAll steps finished. Tables: outputs/   Figures: figures/\n")
 cat("Optional independent QC (needs Python): python3 scripts/04_QC_Double_Programming.py\n")

@@ -32,6 +32,7 @@ The order of work is visible in the git history: the first commit holds the feas
 | Sensitivity S1 to S4 | 8 | `03_Statistical_Analysis.R` | `Table_7_Sensitivity_Analyses.csv` |
 | Feasibility | FEAS | `01_Feasibility_Data_Checks.R` | `feasibility_*.csv` |
 | Analysis datasets | ADSPEC | `02_Derive_ADaM_Datasets.R` | `data/adam/ADSL.csv`, `data/adam/ADTTE.csv` |
+| Derivation check, standard layouts | ADSPEC 6, SAP 11 | `05_ADaM_Admiral_Derivation.R`, `06_TLG_rtables_tern.R` | `data/adam/ADTTE_admiral.csv`, `QC_Admiral_vs_BaseR_ADTTE.csv`, `TLG_Table_1_Baseline_rtables.*`, `TLG_Table_4_Risk_Groups_tern.*`, `TLG_Figure_2_KM_Risk_Groups_tern.png`, `QC_TLG_vs_BaseR_Check.csv` |
 
 ## 3. TRIPOD checklist (2015) mapping
 
@@ -98,6 +99,10 @@ Result: **all ten quantities within tolerance** (`outputs/QC_Python_vs_R_Compari
 
 **Built-in checks.** `02_Derive_ADaM_Datasets.R` stops if counts differ from the specification (1,546 and 686 patients; 965 and 299 events; no duplicate IDs; positive times; valid flags). `03_Statistical_Analysis.R` stops if the same counts differ.
 
+**Second derivation of ADTTE with {admiral}.** `scripts/05_ADaM_Admiral_Derivation.R` derives ADTTE with `derive_param_tte()`; AVAL, CNSR, EVNTDESC and CNSDTDSC are identical to the base-R ADTTE for all 3,668 subjects (`outputs/QC_Admiral_vs_BaseR_ADTTE.csv`).
+
+**Standard reporting layout with {rtables} and {tern}.** `scripts/06_TLG_rtables_tern.R` produces Table 1 and the risk-group survival table (events, 5-year Kaplan-Meier RFS) and a Kaplan-Meier figure. Events and 5-year RFS per risk group agree with Table 4a (`outputs/QC_TLG_vs_BaseR_Check.csv`). Hazard ratios are not repeated in the {tern} table because pairwise fits against group 1 differ slightly from the single four-group Cox model required by the SAP.
+
 **Reference check.** All eight development coefficients match the published values to two decimals (Report 4.2).
 
 ## 5. Deviation log
@@ -108,12 +113,14 @@ Result: **all ten quantities within tolerance** (`outputs/QC_Python_vs_R_Compari
 | 2 | 30 Nov 2026 | Extra outputs not listed in the SAP: `SUPP_Internal_Validation_Dev.csv`, `SUPP_M2_Coefficients_Dev.csv`, `Table_8_Forest_Plot_Data.csv`, `SUPP_Validation_Predictions.csv`, `ph_test_*.csv` | Added for transparency; no effect on pre-specified analyses |
 | 3 | 30 Nov 2026 | The PH assumption failed for nodes and ER (development). The SAP named no remedy, so none was applied; this is reported as a limitation | None on results; limitation stated |
 | 4 | 30 Nov 2026 | Scripts, outputs, figures and ADaM files were renamed (prefixes `Table_`, `Figure_`, `FEAS_`, `SUPP_`, `QC_`; scripts numbered 01 to 04). File names in the documents were updated. The SAP section 12 mentions a document called `06_TRIPOD_and_Traceability.md`; the file is named `06_TRIPOD_Traceability_and_QC.md` | Naming only; all analyses re-run, identical results |
+| 5 | 30 Nov 2026 | Added scripts 05 ({admiral} derivation of ADTTE) and 06 ({rtables}/{tern} tables and figure) after the primary analysis, as QC and standard-format outputs. No primary analysis changed | None on results; see section 4 |
 
 No analysis method, endpoint, model or threshold was changed after results were seen.
 
 ## 6. Reproducibility
 
 - Raw data: `data/raw/` (unchanged copies of the public files).
-- One command runs everything: `Rscript run_all.R` from the project folder (R 4.3.3, `survival` 3.5-8, `ggplot2`).
+- One command runs everything: `Rscript run_all.R` from the project folder. Scripts 01 to 03 need `survival` and `ggplot2` (original run: R 4.3.3, `survival` 3.5-8). Scripts 05 and 06 need R 4.4 or later with `admiral`, `rtables`, `tern`, `dplyr` and `htmltools`; `run_all.R` runs them when available and otherwise skips them.
+- The whole pipeline was also run on R 4.5.3 (`survival` 3.8-12, `admiral` 1.5.0, `rtables` 0.6.17, `tern` 0.9.13). All tables, supporting outputs and ADaM datasets were byte-identical to the R 4.3.3 run.
 - Seed: 20261130. Session information: `outputs/QC_Session_Info.txt`.
 - Optional QC: `python3 scripts/04_QC_Double_Programming.py` (needs `pandas`, `statsmodels`, `lifelines`).

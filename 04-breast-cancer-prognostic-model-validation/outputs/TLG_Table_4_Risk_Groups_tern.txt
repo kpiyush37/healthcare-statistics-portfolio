@@ -1,0 +1,24 @@
+Table 4. Recurrence-free survival by risk group (validation cohort)
+Risk groups from development prognostic-index quantiles; 5 years = 1826 days
+
+------------------------------------------------------------------------------------------
+                                        Group 1 (lowest)      Group 2          Group 3    
+                                             N=124             N=277            N=224     
+------------------------------------------------------------------------------------------
+Patients with event                        28 (22.6%)       103 (37.2%)      122 (54.5%)  
+1826 days: Kaplan-Meier RFS (5 years)                                                     
+  Patients at risk                             30                61               30      
+  Event-free rate (%)                        67.94             58.59            37.92     
+  95% CI                                 (58.12, 79.41)    (52.15, 65.82)   (30.84, 46.64)
+\s\nTable 4. Recurrence-free survival by risk group (validation cohort)
+Risk groups from development prognostic-index quantiles; 5 years = 1826 days
+
+---------------------------------------------------------
+                                        Group 4 (highest)
+                                              N=61       
+---------------------------------------------------------
+Patients with event                        46 (75.4%)    
+1826 days: Kaplan-Meier RFS (5 years)                    
+  Patients at risk                              2        
+  Event-free rate (%)                         9.80       
+  95% CI                                  (3.60, 26.69)  

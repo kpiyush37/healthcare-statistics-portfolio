@@ -1,0 +1,41 @@
+Table 1. Baseline characteristics
+Node-positive Rotterdam (development) and GBSG (validation) patients
+
+-------------------------------------------------------------------------------------------
+                                 Development (Rotterdam, node-positive)   Validation (GBSG)
+                                                 N=1546                         N=686      
+-------------------------------------------------------------------------------------------
+Age (years)                                                                                
+  n                                               1546                           686       
+  Mean (SD)                                   56.0 (13.0)                    53.1 (10.1)   
+  Median                                          56.0                          53.0       
+  25% and 75%-ile                             46.0 - 66.0                    46.0 - 61.0   
+Positive lymph nodes                                                                       
+  n                                               1546                           686       
+  Mean (SD)                                    5.2 (4.9)                      5.0 (5.5)    
+  Median                                          4.0                            3.0       
+  25% and 75%-ile                              2.0 - 7.0                      1.0 - 7.0    
+Oestrogen receptor (fmol/l)                                                                
+  n                                               1546                           686       
+  Mean (SD)                                  165.1 (267.3)                  96.3 (153.1)   
+  Median                                          65.0                          36.0       
+  25% and 75%-ile                             13.0 - 196.0                   8.0 - 115.0   
+Progesterone receptor (fmol/l)                                                             
+  n                                               1546                           686       
+  Mean (SD)                                  156.2 (299.4)                  110.0 (202.3)  
+  Median                                          38.0                          32.5       
+  25% and 75%-ile                             5.0 - 187.0                    7.0 - 132.0   
+Menopausal status                                                                          
+  Premenopausal                               628 (40.6%)                    290 (42.3%)   
+  Postmenopausal                              918 (59.4%)                    396 (57.7%)   
+Tumour size                                                                                
+  <=20 mm                                     501 (32.4%)                    180 (26.2%)   
+  20-50 mm                                    783 (50.6%)                     453 (66%)    
+  >50 mm                                      262 (16.9%)                     53 (7.7%)    
+Tumour grade                                                                               
+  Grade 1                                          0                         81 (11.8%)    
+  Grade 2                                     369 (23.9%)                    444 (64.7%)   
+  Grade 3                                     1177 (76.1%)                   161 (23.5%)   
+Hormonal therapy                                                                           
+  No                                          1207 (78.1%)                   440 (64.1%)   
+  Yes                                         339 (21.9%)                    246 (35.9%)   
