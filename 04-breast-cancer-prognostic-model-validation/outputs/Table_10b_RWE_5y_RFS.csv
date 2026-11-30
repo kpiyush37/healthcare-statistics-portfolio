@@ -1,4 +1,4 @@
-"Quantity","IPTW","IPTW_lo","IPTW_hi","Unadjusted"
-"5-year RFS, no hormonal therapy (%)",41.5,38.7,44.4,42.6
-"5-year RFS, hormonal therapy (%)",63.4,46.8,77,48.9
-"Difference, hormonal minus none (percentage points)",21.9,5.5,35.6,6.2
+"Quantity","Unadjusted","IPTW","IPTW_lo","IPTW_hi","Overlap","Overlap_lo","Overlap_hi"
+"5-year RFS, no hormonal therapy (%)",42.6,41.5,38.7,44.4,36.7,32.7,41.2
+"5-year RFS, hormonal therapy (%)",48.9,63.4,46.8,77,50,43.9,56.1
+"Difference, hormonal minus none (percentage points)",6.2,21.9,5.5,35.6,13.3,6.1,20

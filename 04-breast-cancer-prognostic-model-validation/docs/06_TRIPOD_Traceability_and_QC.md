@@ -15,7 +15,10 @@
 | PV-BC-01-PROT | Study protocol | `02_Study_Protocol_v1.0.md` | 30 Nov 2026, before the analysis |
 | PV-BC-01-SAP | Statistical analysis plan | `03_Statistical_Analysis_Plan_v1.0.md` | 30 Nov 2026, committed before outcome models were run |
 | PV-BC-01-ADSPEC | Analysis data specification | `04_Analysis_Data_Specification_v1.0.md` | 30 Nov 2026, before datasets were created |
-| PV-BC-01-REPORT | Study report | `05_Study_Report_v1.0.md` | 30 Nov 2026, after analysis and QC |
+| PV-BC-01-PROT-A1 | Protocol Amendment 1 (RWE module, target trial specification) | `02a_Protocol_Amendment_1_RWE_Module_v1.0.md` | 30 Nov 2026, before the RWE analysis |
+| PV-BC-01-SAP-A1 v1.0 | SAP Amendment 1 (IPTW primary analysis) | `03a_SAP_Amendment_1_RWE_Module_v1.0.md` | 30 Nov 2026, before any treatment-effect model; superseded in part by v1.1 |
+| PV-BC-01-SAP-A1 v1.1 | SAP Amendment 1, version 1.1 (balance failure, overlap weights designated) | `03a_SAP_Amendment_1_RWE_Module_v1.1.md` | 30 Nov 2026, before the overlap-weighted analysis |
+| PV-BC-01-REPORT | Study report (v1.1 adds objective 5) | `05_Study_Report_v1.0.md` | 30 Nov 2026, after analysis and QC |
 | PV-BC-01-QC | This document | `06_TRIPOD_Traceability_and_QC.md` | 30 Nov 2026 |
 
 The order of work is visible in the git history: the first commit holds the feasibility assessment, protocol, SAP and data specification with the raw data; the analysis code and results come in later commits.
@@ -28,6 +31,7 @@ The order of work is visible in the git history: the first commit holds the feas
 | O2 External validation | 6.3 | `03_Statistical_Analysis.R` | `Table_3_External_Validation_Performance.csv`, `Table_4a_Risk_Groups_5y_Calibration.csv`, `Table_4b_Risk_Group_Hazard_Ratios.csv`, `SUPP_Logrank_Risk_Groups.txt`, `ph_test_*.csv`, `SUPP_Validation_Predictions.csv`, Figures 2, 3, 5 |
 | O3 PgR increment | 6.4 | `03_Statistical_Analysis.R` | `Table_5_Biomarker_Model_Comparison.csv`, `SUPP_M2_Coefficients_Dev.csv` |
 | O4 Hormonal therapy | 6.5 | `03_Statistical_Analysis.R` | `Table_6_Hormonal_Therapy_HR.csv`, `Table_8_Forest_Plot_Data.csv`, Figure 4 |
+| O5 RWE: hormonal therapy effect in routine care (A1) | SAP-A1 v1.0 sections 4 to 6, v1.1 section 2 | `07_RWE_Treatment_Effect.R` | `Table_9_RWE_Balance_SMD.csv`, `Table_10_RWE_Treatment_Effect.csv`, `Table_10b_RWE_5y_RFS.csv`, `Table_11_RWE_EValue_and_Benchmark.csv`, `SUPP_RWE_Propensity_Weights.csv`, `SUPP_RWE_Diagnostics.csv`, Figures 6 to 8 |
 | Description | 6.1 | `03_Statistical_Analysis.R` | `Table_1_Baseline_Characteristics.csv`, Figure 1 |
 | Sensitivity S1 to S4 | 8 | `03_Statistical_Analysis.R` | `Table_7_Sensitivity_Analyses.csv` |
 | Feasibility | FEAS | `01_Feasibility_Data_Checks.R` | `feasibility_*.csv` |
@@ -103,6 +107,8 @@ Result: **all ten quantities within tolerance** (`outputs/QC_Python_vs_R_Compari
 
 **Standard reporting layout with {rtables} and {tern}.** `scripts/06_TLG_rtables_tern.R` produces Table 1 and the risk-group survival table (events, 5-year Kaplan-Meier RFS) and a Kaplan-Meier figure. Events and 5-year RFS per risk group agree with Table 4a (`outputs/QC_TLG_vs_BaseR_Check.csv`). Hazard ratios are not repeated in the {tern} table because pairwise fits against group 1 differ slightly from the single four-group Cox model required by the SAP.
 
+**RWE module (objective 5).** `scripts/08_QC_RWE_Python.py` re-programs the propensity score, IPTW and overlap weights, balance, the weighted Cox models and the weighted 5-year Kaplan-Meier estimates in Python (`statsmodels`, `lifelines`). All 11 comparisons are within tolerance (`outputs/QC_RWE_Python_vs_R_Comparison.csv`): propensity scores and weights to 1e-4 and 1e-3, hazard ratios and balance statistics to 0.005, 5-year RFS to 0.1 percentage points. The bootstrap confidence intervals and the E-value were not independently re-computed.
+
 **Reference check.** All eight development coefficients match the published values to two decimals (Report 4.2).
 
 ## 5. Deviation log
@@ -114,8 +120,10 @@ Result: **all ten quantities within tolerance** (`outputs/QC_Python_vs_R_Compari
 | 3 | 30 Nov 2026 | The PH assumption failed for nodes and ER (development). The SAP named no remedy, so none was applied; this is reported as a limitation | None on results; limitation stated |
 | 4 | 30 Nov 2026 | Scripts, outputs, figures and ADaM files were renamed (prefixes `Table_`, `Figure_`, `FEAS_`, `SUPP_`, `QC_`; scripts numbered 01 to 04). File names in the documents were updated. The SAP section 12 mentions a document called `06_TRIPOD_and_Traceability.md`; the file is named `06_TRIPOD_Traceability_and_QC.md` | Naming only; all analyses re-run, identical results |
 | 5 | 30 Nov 2026 | Added scripts 05 ({admiral} derivation of ADTTE) and 06 ({rtables}/{tern} tables and figure) after the primary analysis, as QC and standard-format outputs. No primary analysis changed | None on results; see section 4 |
+| 6 | 30 Nov 2026 | Protocol Amendment 1 and SAP Amendment 1 v1.0 added objective 5 (RWE module) after the primary analysis, before any treatment-effect model was run. Covariates and design were chosen from clinical reasoning and baseline data only; the adjusted hormonal therapy coefficient from the prognostic model (HR 0.71) had already been seen | Disclosed in PROT-A1 section 1 |
+| 7 | 30 Nov 2026 | The pre-specified primary IPTW analysis failed the balance criterion (largest SMD 0.80; effective sample size of treated 38). SAP Amendment 1 v1.1 designated overlap weighting (R8) before it was run; the outcome estimates of the first run had been seen. The IPTW result is reported in full and labelled not interpretable. Implementation details for R4 to R6 (propensity score re-estimated in the restricted sample) were fixed in v1.1 | The reported effect estimate is from a fallback analysis chosen after a diagnostic failure; stated in report sections 4.8, 5 and 6 |
 
-No analysis method, endpoint, model or threshold was changed after results were seen.
+For objectives 1 to 4, no analysis method, endpoint, model or threshold was changed after results were seen. For objective 5 see deviations 6 and 7.
 
 ## 6. Reproducibility
 
@@ -123,4 +131,4 @@ No analysis method, endpoint, model or threshold was changed after results were 
 - One command runs everything: `Rscript run_all.R` from the project folder. Scripts 01 to 03 need `survival` and `ggplot2` (original run: R 4.3.3, `survival` 3.5-8). Scripts 05 and 06 need R 4.4 or later with `admiral`, `rtables`, `tern`, `dplyr` and `htmltools`; `run_all.R` runs them when available and otherwise skips them.
 - The whole pipeline was also run on R 4.5.3 (`survival` 3.8-12, `admiral` 1.5.0, `rtables` 0.6.17, `tern` 0.9.13). All tables, supporting outputs and ADaM datasets were byte-identical to the R 4.3.3 run.
 - Seed: 20261130. Session information: `outputs/QC_Session_Info.txt`.
-- Optional QC: `python3 scripts/04_QC_Double_Programming.py` (needs `pandas`, `statsmodels`, `lifelines`).
+- Optional QC: `python3 scripts/04_QC_Double_Programming.py` and `python3 scripts/08_QC_RWE_Python.py` (need `pandas`, `statsmodels`, `lifelines`).

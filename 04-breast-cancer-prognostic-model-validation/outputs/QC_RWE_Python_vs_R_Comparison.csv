@@ -1,0 +1,12 @@
+Quantity,R_result,Python_result,Tolerance,Abs_difference,Within_tolerance
+"Propensity score, maximum absolute difference per patient",0.0,0.0,0.0001,0.0,Yes
+"IPTW weights (truncated), max abs difference",0.0,0.0,0.001,0.0,Yes
+Primary IPTW hazard ratio,0.536,0.5365,0.005,0.0005,Yes
+R2 multivariable Cox hazard ratio,0.668,0.6685,0.005,0.00045,Yes
+R8 overlap-weighted hazard ratio,0.685,0.685,0.005,2e-05,Yes
+Max absolute SMD after IPTW,0.801,0.8014,0.005,0.0004,Yes
+Max absolute SMD after overlap weighting,0.0,0.0,0.005,0.0,Yes
+"IPTW 5-year RFS, untreated (%)",41.5,41.4546,0.1,0.04537,Yes
+"IPTW 5-year RFS, treated (%)",63.4,63.3887,0.1,0.01135,Yes
+"Overlap 5-year RFS, untreated (%)",36.7,36.7091,0.1,0.00914,Yes
+"Overlap 5-year RFS, treated (%)",50.0,50.0364,0.1,0.03638,Yes

@@ -7,7 +7,7 @@
 | **Protocol** | PV-BC-01-PROT-A1 v1.0 |
 | **Version / date** | 1.0 / 30 November 2026 |
 | **Author** | Piyush Kumar (independent study) |
-| **Status** | Final. Committed before any treatment-effect model was run |
+| **Status** | Superseded in part by v1.1 (balance failure of the primary analysis). Kept unchanged below as committed before any treatment-effect model was run |
 
 ## 1. Analysis populations
 

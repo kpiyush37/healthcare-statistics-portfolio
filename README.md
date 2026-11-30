@@ -106,9 +106,9 @@ A portfolio of applied statistical analyses in healthcare using real-world and c
 
 ---
 
-### 4. End-to-End Prognostic Model Validation: Recurrence-Free Survival in Node-Positive Breast Cancer
+### 4. End-to-End Prognostic Model Validation and Real-World Treatment-Effect Analysis: Node-Positive Breast Cancer
 
-**Objective:** Run a complete study workflow on public data: rebuild a published Cox prognostic model for recurrence-free survival in a hospital tumour bank cohort, validate it externally in a clinical trial cohort, and test whether the progesterone receptor adds prediction beyond the oestrogen receptor.
+**Objective:** Run a complete study workflow on public data: rebuild a published Cox prognostic model for recurrence-free survival in a hospital tumour bank cohort, validate it externally in a clinical trial cohort, test whether the progesterone receptor adds prediction beyond the oestrogen receptor, and estimate the association of hormonal therapy with recurrence-free survival in routine-care data (real-world evidence module with target trial emulation).
 
 **Dataset:** Rotterdam tumour bank (development, n = 1,546 node-positive patients, 965 events) and German Breast Cancer Study Group trial (validation, n = 686, 299 events); `rotterdam` and `gbsg` in the R `survival` package — Royston & Altman (2013)
 
@@ -120,6 +120,7 @@ A portfolio of applied statistical analyses in healthcare using real-world and c
 - External validation: calibration slope, Harrell's C, Royston–Sauerbrei D and R²_D, risk-group Kaplan–Meier curves, observed versus predicted 5-year survival
 - Biomarker increment (ER, PgR): likelihood-ratio tests and paired-bootstrap change in C
 - Pre-specified sensitivity analyses (follow-up cut, endpoint definition, functional form); proportional hazards diagnostics
+- Real-world evidence module: target trial specification, propensity score, IPTW and overlap weighting, balance diagnostics, E-value, benchmark against trial data (protocol and SAP amendments committed before the analysis)
 - Independent re-computation of key results in Python (programme QC)
 - ADTTE re-derived with pharmaverse `admiral` (identical for all 3,668 subjects); tables and Kaplan–Meier figure in clinical-reporting layout with `rtables` and `tern`
 
@@ -131,7 +132,8 @@ A portfolio of applied statistical analyses in healthcare using real-world and c
 - **PgR** raised validation C by 0.016 (bootstrap 95% CI 0.011–0.022); **ER** added 0.001 (−0.002 to 0.005)
 - Hormonal therapy HR 0.71 (95% CI 0.60–0.83) in the tumour bank and 0.67 (95% CI 0.52–0.86) in the trial data
 - Proportional hazards did not hold for nodal count and ER in the development data (reported as a limitation)
-- R and Python results agreed within 0.0005 for all 10 quality-control quantities
+- RWE: the pre-specified IPTW analysis failed its balance criterion (positivity violation; documented in a SAP amendment); the designated overlap-weighted analysis balanced all covariates: hormonal therapy HR 0.68 (95% CI 0.56–0.84), weighted 5-year RFS 50.0% vs 36.7%, E-value 1.92
+- R and Python results agreed within tolerance for all 10 prognostic-model and all 11 RWE quality-control quantities
 
 **Tools:** R, `survival`, `ggplot2`, pharmaverse (`admiral`, `rtables`, `tern`); Python (`statsmodels`, `lifelines`) for QC. Run everything with `Rscript run_all.R`.
 
@@ -163,6 +165,7 @@ A portfolio of applied statistical analyses in healthcare using real-world and c
 | Biomarker incremental value (likelihood-ratio test, change in C) | Project 4 |
 | Data source feasibility assessment, protocol, SAP, ADaM-style datasets, study report | Project 4 |
 | Independent programme QC (R vs. Python), TRIPOD mapping, traceability | Project 4 |
+| Target trial emulation, propensity score weighting (IPTW, overlap), balance diagnostics, E-value | Project 4 |
 | CDISC-style ADaM derivation with `admiral`; tables with `rtables` / `tern` | Project 4 |
 | Prior sensitivity analysis | Project 3 |
 | Posterior predictive check | Project 3 |

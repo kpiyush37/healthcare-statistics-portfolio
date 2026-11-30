@@ -1,8 +1,9 @@
-"Analysis","N","N_treated","Events","HR","lo","hi","p"
-"Primary: IPTW Cox (truncated 1st/99th percentile)",1546,339,965,0.536,0.334,0.861,0.00982
-"R1: Crude Cox (no adjustment)",1546,339,965,0.852,0.731,0.994,0.0414
-"R2: Multivariable Cox (same covariates)",1546,339,965,0.668,0.55,0.812,4.77e-05
-"R3: IPTW without truncation",1546,339,965,0.383,0.148,0.992,0.048
-"R4: IPTW, propensity score 0.05 to 0.95",1046,305,689,0.726,0.56,0.941,0.0155
-"R5: IPTW, patients without chemotherapy",966,311,661,0.677,0.523,0.878,0.00325
-"R6: IPTW, surgery in 1985 or later",1311,325,804,0.523,0.325,0.843,0.00772
+"Analysis","N","N_treated","Events","HR","lo","hi","p","Max_abs_SMD","ESS_treated","ESS_untreated","Balance_met"
+"Primary: IPTW Cox (truncated 1st/99th percentile)",1546,339,965,0.536,0.334,0.861,0.00982,0.8,38,1112,"No"
+"R1: Crude Cox (no adjustment)",1546,339,965,0.852,0.731,0.994,0.0414,NA,NA,NA,"n/a"
+"R2: Multivariable Cox (same covariates)",1546,339,965,0.668,0.55,0.812,4.77e-05,NA,NA,NA,"n/a"
+"R3: IPTW without truncation",1546,339,965,0.383,0.148,0.992,0.048,1.27,11,1112,"No"
+"R4: IPTW, propensity score 0.05 to 0.95",1046,305,689,0.726,0.56,0.941,0.0155,0.18,91,601,"No"
+"R5: IPTW, patients without chemotherapy",966,311,661,0.677,0.523,0.878,0.00325,0.25,94,506,"No"
+"R6: IPTW, surgery in 1985 or later",1311,325,804,0.523,0.325,0.843,0.00772,0.7,36,877,"No"
+"R8: Overlap-weighted Cox",1546,339,965,0.685,0.562,0.835,0.000188,0,217,531,"Yes"
