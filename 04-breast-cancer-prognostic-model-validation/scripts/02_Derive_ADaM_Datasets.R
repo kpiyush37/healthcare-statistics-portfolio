@@ -1,4 +1,4 @@
-# 01_derive_adam.R  (PV-BC-01-ADSPEC v1.0)
+# 02_Derive_ADaM_Datasets.R  (PV-BC-01-ADSPEC v1.0)
 # Derives ADSL and ADTTE from the raw public files. No outcome models.
 rot <- read.csv("data/raw/rotterdam.csv"); gb <- read.csv("data/raw/gbsg.csv")
 CUT <- round(7 * 365.25)   # 2557 days
@@ -49,5 +49,5 @@ stopifnot(length(dev) == 1546, length(val) == 686,
           all(adtte$AVAL > 0), !anyNA(adtte$AVAL), all(adtte$CNSR %in% 0:1))
 cat("ADSPEC checks passed: DEV n =", length(dev), "events =", sum(adtte$CNSR[adtte$USUBJID %in% dev] == 0),
     "| VAL n =", length(val), "events =", sum(adtte$CNSR[adtte$USUBJID %in% val] == 0), "\n")
-write.csv(adsl, "data/adam/adsl.csv", row.names = FALSE, na = "")
-write.csv(adtte, "data/adam/adtte.csv", row.names = FALSE, na = "")
+write.csv(adsl, "data/adam/ADSL.csv", row.names = FALSE, na = "")
+write.csv(adtte, "data/adam/ADTTE.csv", row.names = FALSE, na = "")

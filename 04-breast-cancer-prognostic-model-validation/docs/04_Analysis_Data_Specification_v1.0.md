@@ -12,9 +12,9 @@
 ## 1. Source to analysis flow
 
 ```
-data/raw/rotterdam.csv ─┐                         ┌─ data/adam/adsl.csv   (one row per subject)
-                        ├─ scripts/01_derive_adam.R ─┤
-data/raw/gbsg.csv ──────┘                         └─ data/adam/adtte.csv  (one row per subject per parameter)
+data/raw/rotterdam.csv ─┐                         ┌─ data/adam/ADSL.csv   (one row per subject)
+                        ├─ scripts/02_Derive_ADaM_Datasets.R ─┤
+data/raw/gbsg.csv ──────┘                         └─ data/adam/ADTTE.csv  (one row per subject per parameter)
 ```
 
 ## 2. ADSL (subject level)
@@ -65,7 +65,7 @@ One row per subject for the parameter RFS.
 4. **CNSR** = 1 − event.
 5. **EVNTDESC** for Rotterdam: `Recurrence` if `recur` = 1, `Death` if event but no recurrence, else `Censored`. For GBSG, recurrence and death are not distinguished: `Event (recurrence or death)`.
 
-## 5. Checks on the derived data (run in `01_derive_adam.R`)
+## 5. Checks on the derived data (run in `02_Derive_ADaM_Datasets.R`)
 
 | Check | Expected |
 |---|---|

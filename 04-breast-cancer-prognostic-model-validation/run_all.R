@@ -23,9 +23,9 @@ miss <- need[!vapply(need, requireNamespace, logical(1), quietly = TRUE)]
 if (length(miss)) install.packages(miss, repos = "https://cloud.r-project.org")
 
 # ---- 3. Run the steps in order ------------------------------------------------------
-steps <- c("scripts/00_feasibility_data_checks.R",   # data source feasibility (no outcome models)
-           "scripts/01_derive_adam.R",               # ADSL / ADTTE with built-in checks
-           "scripts/02_analysis.R")                  # all analyses in the SAP, tables and figures
+steps <- c("scripts/01_Feasibility_Data_Checks.R",   # data source feasibility (no outcome models)
+           "scripts/02_Derive_ADaM_Datasets.R",               # ADSL / ADTTE with built-in checks
+           "scripts/03_Statistical_Analysis.R")                  # all analyses in the SAP, tables and figures
 for (s in steps) { cat("\n==== Running", s, "====\n"); source(s, echo = FALSE) }
 cat("\nAll steps finished. Tables: outputs/   Figures: figures/\n")
-cat("Optional independent QC (needs Python): python3 scripts/03_qc_python.py\n")
+cat("Optional independent QC (needs Python): python3 scripts/04_QC_Double_Programming.py\n")

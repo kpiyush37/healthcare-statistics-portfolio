@@ -13,7 +13,7 @@
 
 ## 1. Purpose
 
-This assessment decides whether the two public datasets can answer the study question before the protocol is written. It uses descriptive checks only. No outcome model was run before this document was finalised (script `scripts/00_feasibility_data_checks.R`, results in `outputs/feasibility_*.csv`).
+This assessment decides whether the two public datasets can answer the study question before the protocol is written. It uses descriptive checks only. No outcome model was run before this document was finalised (script `scripts/01_Feasibility_Data_Checks.R`, results in `outputs/feasibility_*.csv`).
 
 ## 2. Research question
 
@@ -44,7 +44,7 @@ Both files were downloaded on 30 November 2026 and stored unchanged in `data/raw
 | Case mix | Grade 3: 76.1% in Rotterdam node-positive versus 26.6% in GBSG. Size above 50 mm: 16.9% versus 7.7%. Hormonal therapy: 22% versus 36%. Mean age 56.0 versus 53.1 years | Conditional |
 | Receptor values | ER equals zero in 12.4% (Rotterdam) and 12.0% (GBSG). PgR equals zero in 19.0% and 12.8%. Zero is read as "below detection", not missing | Conditional |
 
-Detailed numbers: `outputs/feasibility_counts.csv`, `feasibility_variable_comparison.csv`, `feasibility_categorical_comparison.csv`, `feasibility_receptor_zeros.csv`.
+Detailed numbers: `outputs/FEAS_Counts.csv`, `FEAS_Variable_Comparison.csv`, `FEAS_Categorical_Comparison.csv`, `FEAS_Receptor_Zeros.csv`.
 
 ## 5. Issues found and how the study handles them
 

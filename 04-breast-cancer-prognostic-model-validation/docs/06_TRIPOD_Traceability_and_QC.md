@@ -24,14 +24,14 @@ The order of work is visible in the git history: the first commit holds the feas
 
 | Objective | SAP section | Script | Output |
 |---|---|---|---|
-| O1 Reproduce published model | 6.2 | `02_analysis.R` | `table2_model_coefficients_vs_published.csv`, `internal_validation_dev.csv` |
-| O2 External validation | 6.3 | `02_analysis.R` | `table3_external_validation.csv`, `table4_risk_groups_5y_calibration.csv`, `table4b_risk_group_hazard_ratios.csv`, `logrank_risk_groups.txt`, `ph_test_*.csv`, `validation_predictions.csv`, Figures 2, 3, 5 |
-| O3 PgR increment | 6.4 | `02_analysis.R` | `table5_model_comparison_biomarkers.csv`, `m2_coefficients_dev.csv` |
-| O4 Hormonal therapy | 6.5 | `02_analysis.R` | `table6_hormonal_therapy.csv`, `table8_forest_hazard_ratios.csv`, Figure 4 |
-| Description | 6.1 | `02_analysis.R` | `table1_baseline.csv`, Figure 1 |
-| Sensitivity S1 to S4 | 8 | `02_analysis.R` | `table7_sensitivity.csv` |
-| Feasibility | FEAS | `00_feasibility_data_checks.R` | `feasibility_*.csv` |
-| Analysis datasets | ADSPEC | `01_derive_adam.R` | `data/adam/adsl.csv`, `data/adam/adtte.csv` |
+| O1 Reproduce published model | 6.2 | `03_Statistical_Analysis.R` | `Table_2_Model_Coefficients_vs_Published.csv`, `SUPP_Internal_Validation_Dev.csv` |
+| O2 External validation | 6.3 | `03_Statistical_Analysis.R` | `Table_3_External_Validation_Performance.csv`, `Table_4a_Risk_Groups_5y_Calibration.csv`, `Table_4b_Risk_Group_Hazard_Ratios.csv`, `SUPP_Logrank_Risk_Groups.txt`, `ph_test_*.csv`, `SUPP_Validation_Predictions.csv`, Figures 2, 3, 5 |
+| O3 PgR increment | 6.4 | `03_Statistical_Analysis.R` | `Table_5_Biomarker_Model_Comparison.csv`, `SUPP_M2_Coefficients_Dev.csv` |
+| O4 Hormonal therapy | 6.5 | `03_Statistical_Analysis.R` | `Table_6_Hormonal_Therapy_HR.csv`, `Table_8_Forest_Plot_Data.csv`, Figure 4 |
+| Description | 6.1 | `03_Statistical_Analysis.R` | `Table_1_Baseline_Characteristics.csv`, Figure 1 |
+| Sensitivity S1 to S4 | 8 | `03_Statistical_Analysis.R` | `Table_7_Sensitivity_Analyses.csv` |
+| Feasibility | FEAS | `01_Feasibility_Data_Checks.R` | `feasibility_*.csv` |
+| Analysis datasets | ADSPEC | `02_Derive_ADaM_Datasets.R` | `data/adam/ADSL.csv`, `data/adam/ADTTE.csv` |
 
 ## 3. TRIPOD checklist (2015) mapping
 
@@ -77,7 +77,7 @@ The order of work is visible in the git history: the first commit holds the feas
 
 ## 4. Programme quality control
 
-**Method.** Key results were re-computed with independent code in Python (`scripts/03_qc_python.py`, `statsmodels` Cox model with Breslow ties and `lifelines` concordance) and compared with the R results, tolerance 0.005 (SAP 12).
+**Method.** Key results were re-computed with independent code in Python (`scripts/04_QC_Double_Programming.py`, `statsmodels` Cox model with Breslow ties and `lifelines` concordance) and compared with the R results, tolerance 0.005 (SAP 12).
 
 | Quantity | R | Python | Absolute difference |
 |---|---|---|---|
@@ -92,11 +92,11 @@ The order of work is visible in the git history: the first commit holds the feas
 | Validation calibration slope | 0.972 | 0.972 | 0.0003 |
 | Validation Harrell's C | 0.658 | 0.658 | 0.0001 |
 
-Result: **all ten quantities within tolerance** (`outputs/qc_python_comparison.csv`). The R values in the comparison are rounded to three decimals, which accounts for the differences shown.
+Result: **all ten quantities within tolerance** (`outputs/QC_Python_vs_R_Comparison.csv`). The R values in the comparison are rounded to three decimals, which accounts for the differences shown.
 
 **Not independently re-computed:** D and R²_D, the bootstrap intervals, the calibration at 5 years and the sensitivity analyses. These were checked by inspection and by consistency with the primary results (for example, sensitivity analyses S1 to S3 give a slope and C close to the primary ones).
 
-**Built-in checks.** `01_derive_adam.R` stops if counts differ from the specification (1,546 and 686 patients; 965 and 299 events; no duplicate IDs; positive times; valid flags). `02_analysis.R` stops if the same counts differ.
+**Built-in checks.** `02_Derive_ADaM_Datasets.R` stops if counts differ from the specification (1,546 and 686 patients; 965 and 299 events; no duplicate IDs; positive times; valid flags). `03_Statistical_Analysis.R` stops if the same counts differ.
 
 **Reference check.** All eight development coefficients match the published values to two decimals (Report 4.2).
 
@@ -105,8 +105,9 @@ Result: **all ten quantities within tolerance** (`outputs/qc_python_comparison.c
 | # | Date | Description | Impact |
 |---|---|---|---|
 | 1 | 30 Nov 2026 | After viewing the draft figures, the axis range and subtitle of Figure 3 were changed so the highest-risk group is visible, the title of Figure 4 was shortened, and the log-rank p-value was printed as "< 0.0001" instead of "0" | Presentation only; no estimate changed |
-| 2 | 30 Nov 2026 | Extra outputs not listed in the SAP: `internal_validation_dev.csv`, `m2_coefficients_dev.csv`, `table8_forest_hazard_ratios.csv`, `validation_predictions.csv`, `ph_test_*.csv` | Added for transparency; no effect on pre-specified analyses |
+| 2 | 30 Nov 2026 | Extra outputs not listed in the SAP: `SUPP_Internal_Validation_Dev.csv`, `SUPP_M2_Coefficients_Dev.csv`, `Table_8_Forest_Plot_Data.csv`, `SUPP_Validation_Predictions.csv`, `ph_test_*.csv` | Added for transparency; no effect on pre-specified analyses |
 | 3 | 30 Nov 2026 | The PH assumption failed for nodes and ER (development). The SAP named no remedy, so none was applied; this is reported as a limitation | None on results; limitation stated |
+| 4 | 30 Nov 2026 | Scripts, outputs, figures and ADaM files were renamed (prefixes `Table_`, `Figure_`, `FEAS_`, `SUPP_`, `QC_`; scripts numbered 01 to 04). File names in the documents were updated. The SAP section 12 mentions a document called `06_TRIPOD_and_Traceability.md`; the file is named `06_TRIPOD_Traceability_and_QC.md` | Naming only; all analyses re-run, identical results |
 
 No analysis method, endpoint, model or threshold was changed after results were seen.
 
@@ -114,5 +115,5 @@ No analysis method, endpoint, model or threshold was changed after results were 
 
 - Raw data: `data/raw/` (unchanged copies of the public files).
 - One command runs everything: `Rscript run_all.R` from the project folder (R 4.3.3, `survival` 3.5-8, `ggplot2`).
-- Seed: 20261130. Session information: `outputs/session_info.txt`.
-- Optional QC: `python3 scripts/03_qc_python.py` (needs `pandas`, `statsmodels`, `lifelines`).
+- Seed: 20261130. Session information: `outputs/QC_Session_Info.txt`.
+- Optional QC: `python3 scripts/04_QC_Double_Programming.py` (needs `pandas`, `statsmodels`, `lifelines`).

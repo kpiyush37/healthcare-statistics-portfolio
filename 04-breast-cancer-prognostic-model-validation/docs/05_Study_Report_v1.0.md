@@ -43,7 +43,7 @@ Details are in the SAP. RFS was the time from surgery to recurrence or death, ce
 | Grade 3, n (%) | 1,177 (76.1%) | 161 (23.5%) |
 | Hormonal therapy, n (%) | 339 (21.9%) | 246 (35.9%) |
 
-Full table: `outputs/table1_baseline.csv`. Cohort flow: `figures/fig1_cohort_flow.png`. The validation patients had less advanced disease (lower grade, smaller tumours) and shorter follow-up, as expected from the feasibility assessment.
+Full table: `outputs/Table_1_Baseline_Characteristics.csv`. Cohort flow: `figures/Figure_1_Cohort_Flow.png`. The validation patients had less advanced disease (lower grade, smaller tumours) and shorter follow-up, as expected from the feasibility assessment.
 
 ### 4.2 Reproduction of the development model (objective 1)
 
@@ -77,7 +77,7 @@ The published coefficients come from the reference paper as reproduced in the `s
 | 4 (highest) | 61 | 46 | 9.8 (3.6 to 26.7) | 15.9 | 6.24 (3.88 to 10.02) |
 | All | 686 | 299 | 49.2 (44.9 to 53.9) | 47.1 | |
 
-Log-rank test across the four groups: χ² = 98.92, 3 df, p < 0.0001. Figures: `fig2_km_risk_groups_validation.png`, `fig3_calibration_5y.png`, `fig5_pi_distribution.png`.
+Log-rank test across the four groups: χ² = 98.92, 3 df, p < 0.0001. Figures: `Figure_2_KM_Risk_Groups_Validation.png`, `Figure_3_Calibration_5y.png`, `Figure_5_Prognostic_Index_Distribution.png`.
 
 In every risk group the predicted 5-year RFS lay inside the 95% confidence interval of the observed value. The two middle groups did slightly better than predicted (58.6% against 54.2%, and 37.9% against 32.4%); the lowest and highest groups did slightly worse (67.9% against 73.1%, and 9.8% against 15.9%). Overall, observed 5-year RFS was 49.2% against 47.1% predicted. Discrimination was lower than in the development data (0.658 against 0.670).
 

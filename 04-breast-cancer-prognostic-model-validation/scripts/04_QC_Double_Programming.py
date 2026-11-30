@@ -1,11 +1,11 @@
 """Independent programme QC (SAP section 12): re-computes key results in Python.
 Compares: development coefficients (M0), validation calibration slope and Harrell's C.
-Tolerance: 0.005 (SAP). Reads data/adam/*.csv; compares with outputs/*.csv written by 02_analysis.R."""
+Tolerance: 0.005 (SAP). Reads data/adam/*.csv; compares with outputs/*.csv written by 03_Statistical_Analysis.R."""
 import numpy as np, pandas as pd
 from statsmodels.duration.hazard_regression import PHReg
 from lifelines.utils import concordance_index
 
-adsl = pd.read_csv("data/adam/adsl.csv"); adtte = pd.read_csv("data/adam/adtte.csv")
+adsl = pd.read_csv("data/adam/ADSL.csv"); adtte = pd.read_csv("data/adam/ADTTE.csv")
 d = adsl.merge(adtte, on=["STUDYID", "USUBJID"])
 def code(x):
     x = x.copy()
@@ -24,8 +24,8 @@ pi_val = (val[cols].values - dev[cols].values.mean(axis=0)) @ beta.values
 slope_fit = PHReg(val["T"].values, pi_val.reshape(-1, 1), status=val["E"].values, ties="breslow").fit()
 c_val = concordance_index(val["T"], -pi_val, val["E"])
 
-r2 = pd.read_csv("outputs/table2_model_coefficients_vs_published.csv")
-r3 = pd.read_csv("outputs/table3_external_validation.csv")
+r2 = pd.read_csv("outputs/Table_2_Model_Coefficients_vs_Published.csv")
+r3 = pd.read_csv("outputs/Table_3_External_Validation_Performance.csv")
 rows = []
 for term, b in zip(r2.Term, r2.Estimate):
     pass
@@ -37,6 +37,6 @@ out = pd.DataFrame(rows, columns=["Quantity", "R_result", "Python_result"])
 out["Abs_difference"] = (out.R_result - out.Python_result).abs().round(4)
 out["Within_0.005"] = np.where(out.Abs_difference <= 0.005, "Yes", "No")
 out["R_result"] = out.R_result.round(3); out["Python_result"] = out.Python_result.round(3)
-out.to_csv("outputs/qc_python_comparison.csv", index=False)
+out.to_csv("outputs/QC_Python_vs_R_Comparison.csv", index=False)
 print(out.to_string(index=False))
 assert (out["Within_0.005"] == "Yes").all(), "QC tolerance exceeded"

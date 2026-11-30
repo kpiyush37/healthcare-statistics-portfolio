@@ -138,7 +138,7 @@ For each: coefficients (DEV), calibration slope and Harrell's C (VAL).
 
 ## 10. Software and reproducibility
 
-R (version recorded in the session information file) with `survival`. Seed 20261130. One script per step in `scripts/`. Session information stored in `outputs/session_info.txt`. All outputs are produced by running the scripts in order.
+R (version recorded in the session information file) with `survival`. Seed 20261130. One script per step in `scripts/`. Session information stored in `outputs/QC_Session_Info.txt`. All outputs are produced by running the scripts in order.
 
 ## 11. Interpretation rules (fixed in advance)
 
@@ -160,6 +160,7 @@ TRIPOD (2015) checklist, mapped to report sections in `docs/06_TRIPOD_and_Tracea
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 30 November 2026 | First version. Committed before outcome analysis |
+| 1.0 (editorial) | 30 November 2026 | Script, output and figure file names updated after the files were renamed. No analytical content changed |
 
 ## 15. References
 

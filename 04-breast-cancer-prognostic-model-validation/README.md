@@ -68,7 +68,7 @@ You need R (version 4.1 or later). No data download is needed; the public source
 Optional independent QC (Python 3 with `pandas`, `statsmodels`, `lifelines`):
 
 ```
-python3 scripts/03_qc_python.py
+python3 scripts/04_QC_Double_Programming.py
 ```
 
 ## Folder structure
@@ -80,10 +80,10 @@ python3 scripts/03_qc_python.py
 ├── data/raw/                      # public source data (unchanged)
 ├── data/adam/                     # ADSL and ADTTE analysis datasets
 ├── scripts/
-│   ├── 00_feasibility_data_checks.R
-│   ├── 01_derive_adam.R
-│   ├── 02_analysis.R
-│   └── 03_qc_python.py
+│   ├── 01_Feasibility_Data_Checks.R
+│   ├── 02_Derive_ADaM_Datasets.R
+│   ├── 03_Statistical_Analysis.R
+│   └── 04_QC_Double_Programming.py
 ├── outputs/                       # tables (CSV), logs, session information
 └── figures/                       # figures 1 to 5
 ```
