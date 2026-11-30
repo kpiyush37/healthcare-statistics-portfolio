@@ -1,0 +1,7 @@
+"Item","Value"
+"Max abs SMD unweighted","1.066"
+"Max abs SMD weighted","0.801"
+"ESS treated","38"
+"ESS untreated","1112"
+"Weights truncated at","1st and 99th percentile"
+"Bootstrap B","1000"

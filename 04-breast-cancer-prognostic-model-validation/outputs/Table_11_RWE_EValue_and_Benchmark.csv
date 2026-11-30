@@ -1,0 +1,7 @@
+"Item","Value"
+"Rotterdam primary IPTW hazard ratio (95% CI)","0.54 (0.33 to 0.86)"
+"E-value, point estimate","2.45"
+"E-value, confidence limit closest to 1","1.46"
+"GBSG hazard ratio, adjusted (95% CI)","0.67 (0.52 to 0.86)"
+"Ratio of hazard ratios, Rotterdam / GBSG (95% CI)","0.80 (0.47 to 1.37)"
+"Concordant by the pre-specified rule (same direction and Rotterdam HR inside GBSG 95% CI)","Yes"
