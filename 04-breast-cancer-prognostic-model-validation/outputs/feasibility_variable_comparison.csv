@@ -1,0 +1,9 @@
+"variable","rot_type","gbsg_type","rot_mean_or_n","gbsg_mean_or_n","rot_median","gbsg_median"
+"age","integer","integer",55.98,53.05,56,53
+"meno","integer","integer",0.59,0.58,1,1
+"size","character","integer",NA,29.33,NA,25
+"grade","integer","integer",2.76,2.12,3,2
+"nodes","integer","integer",5.23,5.01,4,3
+"pgr","integer","integer",156.22,110,38,32.5
+"er","integer","integer",165.08,96.25,65,36
+"hormon","integer","integer",0.22,0.36,0,0

@@ -1,0 +1,11 @@
+"quantity","value"
+"Rotterdam, all records",2982
+"Rotterdam, node-positive (nodes>0)",1546
+"Rotterdam node-positive: RFS events (untruncated)",1080
+"Rotterdam node-positive: RFS events (84-month cut)",965
+"GBSG records",686
+"GBSG RFS events (untruncated)",299
+"GBSG RFS events (84-month cut)",299
+"GBSG max follow-up (days)",2659
+"Rotterdam node-positive max follow-up (days)",7027
+"Rotterdam node-pos: deaths with death time > recurrence-censoring time",21
